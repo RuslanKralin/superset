@@ -43,8 +43,12 @@ services:
 
   superset:
     env_file: docker/.env-non-dev
-    image: *superset-image
+    build:
+      context: .
+      dockerfile: Dockerfile.custom
     container_name: superset_app
+    environment:
+      - SUPERSET_SECRET_KEY=555777Kr_TEST_KEY_LONG_ENOUGH_12345
     command: ["/app/docker/docker-bootstrap.sh", "app-gunicorn"]
     user: "root"
     restart: unless-stopped
@@ -54,8 +58,12 @@ services:
     volumes: *superset-volumes
 
   superset-init:
-    image: *superset-image
+    build:
+      context: .
+      dockerfile: Dockerfile.custom
     container_name: superset_init
+    environment:
+      - SUPERSET_SECRET_KEY=555777Kr_TEST_KEY_LONG_ENOUGH_12345
     command: ["/app/docker/docker-init.sh"]
     env_file: docker/.env-non-dev
     depends_on: *superset-depends-on
@@ -65,8 +73,12 @@ services:
       disable: true
 
   superset-worker:
-    image: *superset-image
+    build:
+      context: .
+      dockerfile: Dockerfile.custom
     container_name: superset_worker
+    environment:
+      - SUPERSET_SECRET_KEY=555777Kr_TEST_KEY_LONG_ENOUGH_12345
     command: ["/app/docker/docker-bootstrap.sh", "worker"]
     env_file: docker/.env-non-dev
     restart: unless-stopped
@@ -81,8 +93,12 @@ services:
         ]
 
   superset-worker-beat:
-    image: *superset-image
+    build:
+      context: .
+      dockerfile: Dockerfile.custom
     container_name: superset_worker_beat
+    environment:
+      - SUPERSET_SECRET_KEY=555777Kr_TEST_KEY_LONG_ENOUGH_12345
     command: ["/app/docker/docker-bootstrap.sh", "beat"]
     env_file: docker/.env-non-dev
     restart: unless-stopped

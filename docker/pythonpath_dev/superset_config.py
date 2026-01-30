@@ -113,3 +113,4 @@ try:
     )
 except ImportError:
     logger.info("Using default Docker config...")
+SECRET_KEY = '555777Kr'
